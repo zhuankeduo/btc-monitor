@@ -6,8 +6,9 @@ import json
 import requests
 from datetime import datetime
 
-# ===== 配置区（已按你的要求写死）=====
-SERVERCHAN_SENDKEY = "SCT489819Tkes5FzFchzaLFfkUS0L5bi9T"
+# ===== 配置区 =====
+# 从 GitHub Secrets 读取 SendKey（不再写死在代码里）
+SERVERCHAN_SENDKEY = os.environ.get("SERVERCHAN_SENDKEY", "")
 SERVERCHAN_URL = f"https://sctapi.ftqq.com/{SERVERCHAN_SENDKEY}.send"
 
 # 要监控的巨鲸地址
@@ -77,6 +78,9 @@ def get_position(address):
 
 def send_wechat(title, desp):
     """推送到微信（Server酱）"""
+    if not SERVERCHAN_SENDKEY:
+        print("⚠️ 未配置 SERVERCHAN_SENDKEY，跳过推送")
+        return False
     try:
         payload = {"title": title, "desp": desp}
         r = requests.post(SERVERCHAN_URL, json=payload, timeout=30)
