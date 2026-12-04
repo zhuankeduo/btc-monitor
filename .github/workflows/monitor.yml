@@ -24,6 +24,9 @@ jobs:
         run: pip install requests
       
       - name: 运行监控
+        env:
+          # 把 GitHub Secrets 里的值注入为环境变量
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
         run: python whale_monitor.py
       
       - name: 保存状态文件
