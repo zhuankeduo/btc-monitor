@@ -7,6 +7,9 @@ on:
   # 允许手动触发
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
