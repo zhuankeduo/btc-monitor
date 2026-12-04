@@ -1,1 +1,35 @@
-don
+name: 巨鲸BTC监控
+
+on:
+  schedule:
+    # 每 30 分钟运行一次（UTC 时间）
+    - cron: '*/30 * * * *'
+  # 允许手动触发
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: 安装依赖
+        run: pip install requests
+      
+      - name: 运行监控
+        run: python whale_monitor.py
+      
+      - name: 保存状态文件
+        run: |
+          git config user.name 'GitHub Action'
+          git config user.email 'action@github.com'
+          git add whale_state.json || true
+          git diff --staged --quiet || git commit -m "Update state $(date -u +%Y-%m-%dT%H:%M)"
+          git push
