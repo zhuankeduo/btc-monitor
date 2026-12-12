@@ -15,6 +15,7 @@ SERVERCHAN_URL = f"https://sctapi.ftqq.com/{SERVERCHAN_SENDKEY}.send"
 WATCH_ADDRESSES = [
     "0x7fdafde5cfb5465924316eced2d3715494c517d1",  # 巨鲸 A
     "0xfc667adba8d4837586078f4fdcdc29804337ca06",  # 巨鲸 B
+    "0xecb63caa47c7c4e77f60f1ce858cf28dc2b82b00",  # 巨鲸 C
 ]
 
 HYPERLIQUID_API = "https://api.hyperliquid.xyz/info"
