@@ -12,8 +12,10 @@ SERVERCHAN_SENDKEY = os.environ.get("SERVERCHAN_SENDKEY", "")
 SERVERCHAN_URL = f"https://sctapi.ftqq.com/{SERVERCHAN_SENDKEY}.send"
 
 # 要监控的巨鲸地址
+# 要监控的巨鲸地址
 WATCH_ADDRESSES = [
     "0x7fdafde5cfb5465924316eced2d3715494c517d1",  # 巨鲸 A
+    "0x645b2eeaa0a46df3c4211bebda1b2c7703e287b8",  # 巨鲸 B
 ]
 
 HYPERLIQUID_API = "https://api.hyperliquid.xyz/info"
